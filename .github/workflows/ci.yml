@@ -1,0 +1,66 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: linux / flutter ${{ matrix.flutter }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.27.4 is the verified floor in pubspec.yaml. Keep them in sync.
+        flutter: ["3.27.4", "3.47.9"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ matrix.flutter }}
+          channel: stable
+      - run: flutter --version
+      - name: Verify pinned fixture fonts
+        working-directory: test/fonts
+        run: sha256sum -c SHA256SUMS
+      - run: flutter pub get
+      - name: Format (newest SDK only; formatter output differs by version)
+        if: matrix.flutter == '3.47.9'
+        run: dart format --output=none --set-exit-if-changed lib test example tool test_fixtures benchmark
+      - run: flutter analyze
+      - run: flutter test --reporter expanded
+      - name: Isolation child commands
+        run: dart run tool/check_isolation.dart
+      - name: Example consumer
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: Publish dry run
+        if: matrix.flutter == '3.47.9'
+        run: flutter pub publish --dry-run
+
+  smoke:
+    name: ${{ matrix.os }} / stable smoke
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter test
+      - name: Example consumer
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter test

@@ -1,0 +1,23 @@
+name: text_clip_detector_example
+description: Consumer example for text_clip_detector.
+publish_to: none
+version: 0.0.0
+
+environment:
+  sdk: ">=3.6.2 <4.0.0"
+  flutter: ">=3.27.4"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+# The detector is a test-only dependency. Application code under lib/ must
+# never import it.
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  text_clip_detector:
+    path: ../

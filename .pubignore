@@ -1,0 +1,16 @@
+# Development and planning material kept out of the published archive.
+.dart_tool/
+build/
+pubspec.lock
+example/pubspec.lock
+example/.dart_tool/
+example/build/
+.github/
+.kiro/
+benchmark/
+test_fixtures/
+tool/
+coverage/
+*.log
+.DS_Store
+doc/api/
