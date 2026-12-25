@@ -10,6 +10,9 @@ example/build/
 benchmark/
 test_fixtures/
 tool/
+# Tests and their 3.4 MB of fixture fonts stay in the repository and CI.
+/test/
+example/test/
 coverage/
 *.log
 .DS_Store
