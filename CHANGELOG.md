@@ -2,9 +2,9 @@
 
 All notable changes to detection, suppression and defaults are recorded here. The project follows [semantic versioning](https://semver.org).
 
-## 0.1.0 · unreleased
+## 0.1.0 · 2026-12-25
 
-First release candidate. Not yet published.
+First release.
 
 ### Detection
 
