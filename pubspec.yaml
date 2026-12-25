@@ -3,6 +3,8 @@ description: >-
   Widget-test checks that report Flutter paragraphs truncated or ellipsized
   after layout, across named size, text-scale, locale and direction cases.
 version: 0.1.0
+repository: https://github.com/DivyanshVish/text_clip_detector
+issue_tracker: https://github.com/DivyanshVish/text_clip_detector/issues
 topics:
   - testing
   - accessibility
