@@ -1,5 +1,9 @@
 # text_clip_detector
 
+[![pub package](https://img.shields.io/pub/v/text_clip_detector.svg)](https://pub.dev/packages/text_clip_detector)
+[![CI](https://github.com/DivyanshVish/text_clip_detector/actions/workflows/ci.yml/badge.svg)](https://github.com/DivyanshVish/text_clip_detector/actions/workflows/ci.yml)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](https://github.com/DivyanshVish/text_clip_detector/blob/main/LICENSE)
+
 Widget-test checks that tell you which labels lose text when the available space, language or text size changes.
 
 A checkout button can show "Kauf bestä…" in German at 2× text and still look clean in a screenshot. `text_clip_detector` reads the truncation signal Flutter exposes after layout, `RenderParagraph.didExceedMaxLines`, across named cases. It then fails the test with the case, the label's key and a suggested fix.
